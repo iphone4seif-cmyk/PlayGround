@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f8f0df">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c83f26'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-family='Arial' font-size='29' font-weight='700' fill='%23fff3dd'%3E6%3C/text%3E%3C/svg%3E">
+  <title>6 SAUCES — Sauce Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <div class="app" id="app">
+      <header class="brand-bar">
+        <div class="brand-mark"><span class="brand-six">6</span><span class="brand-type">SAUCES<span class="brand-dot">.</span></span></div>
+        <button class="sound-toggle" id="sound-toggle" aria-label="Toggle sound" title="Toggle sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+      </header>
+      <section class="screen start-screen active" id="start-screen" aria-label="Start game">
+        <div class="hero-art" aria-hidden="true"><div class="sunburst"></div><div class="hero-sauce sauce-red"></div><div class="hero-sauce sauce-gold"></div><div class="hero-sauce sauce-green"></div><div class="hero-burger"><div class="bun-top"></div><div class="lettuce"></div><div class="cheese"></div><div class="patty"></div><div class="bun-bottom"></div><span class="sesame s1"></span><span class="sesame s2"></span><span class="sesame s3"></span></div><span class="spark spark-one">✦</span><span class="spark spark-two">✳</span><span class="hero-label">MADE FRESH<br>UNDER PRESSURE</span></div>
+        <div class="start-copy"><p class="eyebrow"><span class="eyebrow-line"></span> THE LUNCH RUSH IS ON <span class="eyebrow-line"></span></p><h1>SAUCE<br><span>RUSH!</span></h1><p class="intro">Build the order. Beat the clock.<br>Don't give 'em the wrong sauce.</p></div>
+        <div class="difficulty-wrap"><div class="section-kicker"><span>CHOOSE YOUR SHIFT</span><span class="tiny-star">✳</span></div><div class="difficulty-options" role="group" aria-label="Choose difficulty">
+          <button class="difficulty-card selected" data-mode="easy"><span class="difficulty-icon">☀</span><span class="difficulty-name">EASY</span><span class="difficulty-detail">30 sec · 1 sauce</span><span class="selected-check">✓</span></button>
+          <button class="difficulty-card" data-mode="medium"><span class="difficulty-icon">⚡</span><span class="difficulty-name">MEDIUM</span><span class="difficulty-detail">25 sec · 2 sauces</span><span class="selected-check">✓</span></button>
+          <button class="difficulty-card" data-mode="hard"><span class="difficulty-icon">🔥</span><span class="difficulty-name">HARD</span><span class="difficulty-detail">20 sec · 3 sauces</span><span class="selected-check">✓</span></button>
+        </div></div>
+        <button class="primary-button" id="start-button"><span>START THE RUSH</span><span class="button-arrow">↗</span></button>
+        <p class="micro-copy">6 sauces. One hungry customer. You got this.</p>
+      </section>
+      <section class="screen game-screen" id="game-screen" aria-label="Game">
+        <div class="game-topline"><button class="back-button" id="quit-button" aria-label="Back to start">←</button><span class="shift-pill" id="game-mode-label">EASY SHIFT</span><div class="score-chip"><span class="score-star">✦</span><span id="score-value">000</span></div></div>
+        <div class="timer-block" id="timer-block"><div class="timer-caption"><span>TIME LEFT</span><span id="orders-value">ORDERS <b>0</b></span></div><div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div><div class="timer-digits" id="timer-value">30<span>.0</span></div></div>
+        <div class="rush-toast" id="rush-toast">NICE! NEXT ORDER UP</div>
+        <article class="order-card" id="order-card">
+          <div class="order-head"><div><span class="order-label">TICKET <span id="ticket-number">#001</span></span><span class="order-subtitle">ONE ORDER, COMING UP</span></div><span class="ticket-icon">✳</span></div>
+          <div class="burger-display"><div class="mini-burger" id="mini-burger"><div class="mbun-top"></div><div class="mlettuce"></div><div class="mcheese"></div><div class="mpatty"></div><div class="mbun-bottom"></div></div><div class="burger-name" id="burger-name">CHICKEN<br>SIMPLE</div><span class="burger-sticker" id="burger-sticker">#1<br>FRESH</span></div>
+          <div class="sauce-request"><div class="request-label"><span>ADD THESE SAUCES</span><span class="request-count" id="request-count">1 NEEDED</span></div><div class="needed-sauces" id="needed-sauces"></div></div>
+          <div class="order-hint" id="order-hint">TAP THE MATCHING SAUCE BELOW</div>
+        </article>
+        <div class="sauce-heading"><div><span class="section-kicker">PICK YOUR SAUCE</span><span class="sauce-helper">Tap to add to the order</span></div><span class="sauce-count">01 — 06</span></div>
+        <div class="sauce-grid" id="sauce-grid"></div>
+        <div class="game-footer"><span class="footer-dash"></span><span>MADE WITH A LITTLE EXTRA SAUCE</span><span class="footer-dash"></span></div>
+      </section>
+      <section class="screen end-screen" id="end-screen" aria-label="Game results">
+        <div class="result-confetti" aria-hidden="true"><span>✳</span><span>✦</span><span>●</span><span>✧</span><span>✳</span></div>
+        <p class="eyebrow result-eyebrow"><span class="eyebrow-line"></span> SHIFT COMPLETE <span class="eyebrow-line"></span></p>
+        <div class="result-stamp"><span>6</span><small>SAUCES</small></div>
+        <h1 class="result-title">THAT'S A<br><span>WRAP!</span></h1>
+        <div class="result-card"><div class="result-card-head"><div class="brand-mark small"><span class="brand-six">6</span><span class="brand-type">SAUCES<span class="brand-dot">.</span></span></div><span class="result-date" id="result-date">SAUCE RUSH</span></div><div class="final-score-label">FINAL SCORE</div><div class="final-score" id="final-score">000</div><div class="result-stats"><div><span>BEST SCORE</span><b id="best-score">000</b></div><div><span>DIFFICULTY</span><b id="result-mode">EASY</b></div><div><span>ORDERS</span><b id="final-orders">0</b></div></div><div class="rank-row"><span class="rank-icon">✦</span><div><small>YOUR KITCHEN RANK</small><b id="rank-name">ROOKIE</b></div><span class="rank-icon">✦</span></div></div>
+        <button class="primary-button share-button" id="share-button"><span>SHARE RESULT</span><span class="button-arrow">↗</span></button>
+        <button class="play-again" id="again-button">PLAY AGAIN <span>↻</span></button>
+        <p class="micro-copy end-micro">The kitchen's always open.</p>
+      </section>
+    </div>
+  </main>
+  <div class="live-region" aria-live="polite" id="live-region"></div>
+  <script src="game.js"></script>
+</body>
+</html>
